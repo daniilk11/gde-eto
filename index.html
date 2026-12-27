@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru" data-c="home"><head><meta charset="utf-8">
+<title>Где это? Игра с глобусом</title>
+<meta name="claude:search" content="Географическая игра на русском с вращающимся глобусом из слоёв бумаги: страны, столицы, флаги, моря, горы, реки, озёра, острова, пустыни. Уроки с открытием новых объектов, опыт, монеты, награды, серия дней, маршруты через границы и карта мира 1990–2025 по годам. Вид наклеек и билетов. World map quiz, geography game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="theme-color" content="#f58a4b">
+<style>
+@font-face{font-family:Shantell;font-weight:800;src:url(fonts/shantell-sans-cyrillic-800-normal.woff2);unicode-range:U+400-4FF,U+2116}
+@font-face{font-family:Shantell;font-weight:800;src:url(fonts/shantell-sans-latin-800-normal.woff2);unicode-range:U+0-2FF,U+2000-2115}
+@font-face{font-family:Golos;font-weight:400;src:url(fonts/golos-text-cyrillic-400-normal.woff2);unicode-range:U+400-4FF,U+2116}
+@font-face{font-family:Golos;font-weight:600;src:url(fonts/golos-text-cyrillic-600-normal.woff2);unicode-range:U+400-4FF,U+2116}
+@font-face{font-family:Golos;font-weight:400;src:url(fonts/golos-text-latin-400-normal.woff2);unicode-range:U+0-2FF,U+2000-2115}
+@font-face{font-family:Golos;font-weight:600;src:url(fonts/golos-text-latin-600-normal.woff2);unicode-range:U+0-2FF,U+2000-2115}
+/* у каждого раздела свой цвет стола, на котором лежат наклейки */
+:root{color-scheme:light;--bg:#f58a4b;--ink:#2b1a12;--card:#fffdf8;--soft:#5d4a3f;--ok:#1e7d46;--bad:#bf2f2f;--hot:#e0246e}
+[data-c=cnt]{--bg:#f58a4b}[data-c=cap]{--bg:#f2859b}[data-c=flg]{--bg:#f9c642}[data-c=sea]{--bg:#7fd3cf}[data-c=mnt]{--bg:#b7a6ea}[data-c=riv]{--bg:#93bdf3}[data-c=lak]{--bg:#a5dcec}[data-c=isl]{--bg:#7ed0a0}[data-c=des]{--bg:#f6bd5a}[data-c=path]{--bg:#e8a5cf}[data-c=his]{--bg:#d9b98a}[data-c=me]{--bg:#f9c642}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Golos,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;transition:background .3s}
+h1,h2,b.big{font-family:Shantell,"Comic Sans MS",cursive;font-weight:800;line-height:1.05;margin:0}
+button,select,input{font:inherit;color:inherit}button{border:0;cursor:pointer;font-weight:600;min-height:44px;touch-action:manipulation;background:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}[hidden]{display:none!important}
+.st{background:var(--card);border-radius:16px;box-shadow:0 3px 0 rgba(43,26,18,.2)}.st:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(43,26,18,.2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{width:100%;max-width:720px;margin:0 auto;padding:10px 16px 0;display:grid;gap:6px;position:relative;z-index:2}
+.row{display:flex;align-items:center;gap:8px}.row h1{flex:1;font-size:27px}
+#wallet{display:flex;gap:12px;font-weight:600;align-items:center;padding:0 12px}#wallet span{display:flex;gap:5px;align-items:center}#wallet svg{width:20px;height:20px}
+#back{width:44px;padding:0;font-size:22px}#set{height:44px;border:0;padding:0 8px;max-width:46%;font-weight:600;font-size:16px}
+nav{display:flex;gap:2px}nav button{flex:1;padding:0 4px;border-radius:14px}nav [aria-pressed=true]{background:var(--ink);color:#fff}
+#bar{height:8px;border-radius:8px;background:rgba(43,26,18,.16);overflow:hidden}#bar i{display:block;height:100%;background:var(--ink);border-radius:8px;transition:width .3s}
+</style>
+<header><div class="row"><button id="back" class="st" aria-label="На главную" hidden>←</button><h1 id="title">Где это?</h1>
+<button id="wallet" class="st" aria-label="Мой прогресс"></button><select id="set" class="st" aria-label="Набор вопросов" hidden></select></div>
+<nav id="tabs" aria-label="Режим" hidden></nav><div id="bar" hidden><i></i></div></header>
+<style>
+main{flex:1;position:relative;min-height:0}main canvas{position:absolute;inset:0;width:100%;height:100%}#ov{touch-action:none;cursor:grab}
+#ht{min-height:4.2em}
+#tools{position:absolute;right:max(12px,calc(50% - 350px));top:10px;display:grid;gap:8px}#tools button{width:44px;font-size:22px;padding:0}#tools svg{width:24px;height:24px;vertical-align:middle}
+#msg{position:absolute;left:0;right:0;top:12px;text-align:center;pointer-events:none}#msg span{display:inline-block;background:var(--ink);color:#fff;font-weight:600;border-radius:20px;padding:7px 14px;animation:pop .3s}
+@keyframes pop{from{transform:translateY(14px) scale(.8);opacity:0}}
+#load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:600;padding:20px;pointer-events:none}
+</style>
+<main><canvas id="gl"></canvas><canvas id="ov" tabindex="0" role="application" aria-label="Глобус. Стрелки вращают, плюс и минус меняют масштаб, Enter выбирает точку в центре"></canvas>
+<div id="tools" hidden><button id="zin" class="st" aria-label="Приблизить">+</button><button id="zout" class="st" aria-label="Отдалить">−</button><button id="skin" class="st" aria-label="Сменить вид карты"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1d7fa6" d="M12 13 2 18l10 5 10-5z"/><path fill="#8fbd6c" d="M12 8 2 13l10 5 10-5z"/><path fill="#eba457" d="M12 2 2 7.500l10 5 10-5z"/></svg></button></div>
+<div id="msg" role="status"></div><p id="load">Вырезаю материки…</p></main>
+<style>
+footer{width:100%;max-width:720px;margin:0 auto;padding:8px 16px max(14px,env(safe-area-inset-bottom));position:relative;z-index:2}
+#home{max-height:58vh;overflow-y:auto;margin:0 -16px;padding:4px 16px 8px}
+#tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+@media(min-width:620px){#tiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
+#tiles button{padding:0;line-height:1.15;font-size:16px}#tiles small{display:block;font-weight:400;font-size:13px}
+.art{display:block;width:92px;height:74px;margin:0 auto 5px;overflow:visible;filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 3px 0 rgba(43,26,18,.22));transition:transform .15s}
+#tiles button:nth-child(3n+1) .art{transform:rotate(-4deg)}#tiles button:nth-child(3n) .art{transform:rotate(3deg)}#tiles button:hover .art{transform:rotate(0) scale(1.06)}
+.tk{display:flex;width:100%;text-align:start;padding:0;min-height:78px;filter:drop-shadow(0 3px 0 rgba(43,26,18,.2));font-weight:400}
+.tk>*{background:var(--card);padding:10px 14px}
+.tk .stub{flex:none;width:96px;display:grid;place-content:center;justify-items:center;border-radius:14px 0 0 14px;border-inline-end:2px dashed rgba(43,26,18,.35);-webkit-mask:radial-gradient(circle 8px at 100% 0,#0000 97%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 8px at 100% 100%,#0000 97%,#000) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle 8px at 100% 0,#0000 97%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 8px at 100% 100%,#0000 97%,#000) 0 100%/100% 51% no-repeat}
+.tk .in{flex:1;border-radius:0 14px 14px 0;display:flex;flex-direction:column;justify-content:center;-webkit-mask:radial-gradient(circle 8px at 0 0,#0000 97%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 8px at 0 100%,#0000 97%,#000) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle 8px at 0 0,#0000 97%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 8px at 0 100%,#0000 97%,#000) 0 100%/100% 51% no-repeat}
+.tk b.big{font-size:21px}.tk p{margin:4px 0 0;font-size:15px}.tk .stub .art{width:64px;height:52px;margin:0;filter:none}.tk .stub img{width:72px;border-radius:4px;box-shadow:0 0 0 1px rgba(43,26,18,.25)}
+#home>.tk{margin-bottom:12px}
+#acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}#acts button{padding:7px 10px;line-height:1.15}#acts .w{grid-column:1/-1}#acts .go{background:var(--ink);color:#fff}
+#acts button:disabled{opacity:.35}#acts form{grid-column:1/-1;display:flex;gap:8px}#acts input{flex:1;height:48px;border:0;padding:0 14px;font-size:17px}#acts form button{background:var(--ink);color:#fff;padding:0 18px}
+#acts .q{background:rgba(255,255,255,.45);box-shadow:none;font-size:15px}
+#his input{width:100%;height:36px;accent-color:var(--ink);margin:8px 0 0}#yrs{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+#evs{display:flex;gap:8px;overflow-x:auto;margin:8px -16px 0;padding:0 16px 6px;scroll-snap-type:x proximity;scroll-padding:16px}#evs button{flex:none;scroll-snap-align:start;font-size:15px;padding:0 14px}#yrs .on{background:var(--ink);color:#fff;border-radius:8px;padding:0 5px;margin:0 -5px}#evs [aria-pressed=true]{background:var(--ink);color:#fff}
+</style>
+<footer><div id="home" hidden></div>
+<div id="game" hidden><div class="tk" aria-live="polite"><div class="stub" id="stub"></div><div class="in"><b class="big" id="q"></b><p id="t"></p></div></div><div id="acts"></div></div>
+<div id="his" hidden><div class="tk" aria-live="polite"><div class="stub"><b class="big" id="yr" style="font-size:28px"></b></div><div class="in"><b class="big" id="hq"></b><p id="ht"></p></div></div>
+<input id="year" type="range" min="0" max="7" step="1" value="0" aria-label="Год"><div id="yrs"></div><div id="evs"></div></div></footer>
+<style>
+#me{position:fixed;inset:0;z-index:5;background:#f9c642;overflow-y:auto}#me>div{max-width:720px;margin:0 auto;padding:10px 16px 40px}
+#me h2{font-size:22px;margin:26px 0 10px}#me p{margin:0}
+#rank{margin:14px 0 0;padding:16px;display:grid;gap:8px}#rank b.big{font-size:30px}.pb{height:12px;border-radius:12px;background:#eadfce;overflow:hidden}.pb i{display:block;height:100%;background:var(--hot);border-radius:12px}
+#nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;margin-top:18px}#nums b{font-size:32px;display:block}
+.ln{display:grid;grid-template-columns:96px minmax(0,1fr) 76px;gap:10px;align-items:center;margin:9px 0}.ln .pb{background:rgba(43,26,18,.15)}.ln .pb i{background:var(--ink)}.ln span:last-child{text-align:end}
+#ach,#shop{display:grid;gap:8px}#ach div,#shop div{display:flex;gap:10px;align-items:center;padding:10px 14px}#ach p,#shop p{flex:1}#ach small,#shop small{display:block;font-size:14px;color:var(--soft)}
+#ach button,#shop button{background:var(--ink);color:#fff;border-radius:12px;padding:0 14px}#ach button:disabled,#shop button:disabled{background:none;color:var(--soft);cursor:default}
+@media(min-width:620px){#ach,#shop{grid-template-columns:repeat(2,minmax(0,1fr))}#nums{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section id="me" aria-label="Мой прогресс" hidden></section>
+<script src="lib/d3-array.min.js"></script><script src="lib/d3-geo.min.js"></script><script src="lib/topojson-client.min.js"></script>
+<script src="art.js"></script><script src="globe.js"></script><script src="history.js"></script><script src="game.js"></script>
+</body></html>
