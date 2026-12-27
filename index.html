@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru" data-c="home"><head><meta charset="utf-8">
 <title>Где это? Игра с глобусом</title>
-<meta name="claude:search" content="Географическая игра на русском с вращающимся глобусом из слоёв бумаги: страны, столицы, флаги, моря, горы, реки, озёра, острова, пустыни. Уроки с открытием новых объектов, опыт, монеты, награды, серия дней, маршруты через границы и карта мира 1990–2025 по годам. Вид наклеек и билетов. World map quiz, geography game.">
+<meta name="claude:search" content="Географическая игра на русском с вращающимся глобусом из слоёв бумаги: страны, столицы, флаги, моря, горы, реки, озёра, острова, пустыни. Уроки с новыми объектами, опыт, монеты, награды, серия дней, маршруты через границы и карта мира 1990–2025 по годам. Вид наклеек и билетов. World map quiz, geography game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="theme-color" content="#f58a4b">
 <style>
@@ -26,12 +26,12 @@ button,select,input{font:inherit;color:inherit}button{border:0;cursor:pointer;fo
 header{width:100%;max-width:720px;margin:0 auto;padding:10px 16px 0;display:grid;gap:6px;position:relative;z-index:2}
 .row{display:flex;align-items:center;gap:8px}.row h1{flex:1;font-size:27px}
 #wallet{display:flex;gap:12px;font-weight:600;align-items:center;padding:0 12px}#wallet span{display:flex;gap:5px;align-items:center}#wallet svg{width:20px;height:20px}
-#back{width:44px;padding:0;font-size:22px}#set{height:44px;border:0;padding:0 8px;max-width:46%;font-weight:600;font-size:16px}
+#back{width:44px;padding:0;font-size:22px}@media(max-width:619px){.row:has(#reg:not([hidden])) h1{font-size:20px}}#set,#reg{height:44px;border:0;padding:0 4px;max-width:102px;font-weight:600;font-size:16px;text-overflow:ellipsis}@media(min-width:620px){#set,#reg{max-width:180px}}
 nav{display:flex;gap:2px}nav button{flex:1;padding:0 4px;border-radius:14px}nav [aria-pressed=true]{background:var(--ink);color:#fff}
 #bar{height:8px;border-radius:8px;background:rgba(43,26,18,.16);overflow:hidden}#bar i{display:block;height:100%;background:var(--ink);border-radius:8px;transition:width .3s}
 </style>
 <header><div class="row"><button id="back" class="st" aria-label="На главную" hidden>←</button><h1 id="title">Где это?</h1>
-<button id="wallet" class="st" aria-label="Мой прогресс"></button><select id="set" class="st" aria-label="Набор вопросов" hidden></select></div>
+<button id="wallet" class="st" aria-label="Мой прогресс"></button><select id="reg" class="st" aria-label="Часть света" hidden></select><select id="set" class="st" aria-label="Сколько вопросов" hidden></select></div>
 <nav id="tabs" aria-label="Режим" hidden></nav><div id="bar" hidden><i></i></div></header>
 <style>
 main{flex:1;position:relative;min-height:0}main canvas{position:absolute;inset:0;width:100%;height:100%}#ov{touch-action:none;cursor:grab}
@@ -71,7 +71,7 @@ footer{width:100%;max-width:720px;margin:0 auto;padding:8px 16px max(14px,env(sa
 <style>
 #me{position:fixed;inset:0;z-index:5;background:#f9c642;overflow-y:auto}#me>div{max-width:720px;margin:0 auto;padding:10px 16px 40px}
 #me h2{font-size:22px;margin:26px 0 10px}#me p{margin:0}
-#rank{margin:14px 0 0;padding:16px;display:grid;gap:8px}#rank b.big{font-size:30px}.pb{height:12px;border-radius:12px;background:#eadfce;overflow:hidden}.pb i{display:block;height:100%;background:var(--hot);border-radius:12px}
+#mv{display:grid;gap:8px;margin-top:10px}#mv button{padding:0 16px}#mv form{display:flex;gap:8px}#mv input{flex:1;height:48px;border:0;padding:0 14px;font-size:16px}#mv form button{background:var(--ink);color:#fff}#rank{margin:14px 0 0;padding:16px;display:grid;gap:8px}#rank b.big{font-size:30px}.pb{height:12px;border-radius:12px;background:#eadfce;overflow:hidden}.pb i{display:block;height:100%;background:var(--hot);border-radius:12px}
 #nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;margin-top:18px}#nums b{font-size:32px;display:block}
 .ln{display:grid;grid-template-columns:96px minmax(0,1fr) 76px;gap:10px;align-items:center;margin:9px 0}.ln .pb{background:rgba(43,26,18,.15)}.ln .pb i{background:var(--ink)}.ln span:last-child{text-align:end}
 #ach,#shop{display:grid;gap:8px}#ach div,#shop div{display:flex;gap:10px;align-items:center;padding:10px 14px}#ach p,#shop p{flex:1}#ach small,#shop small{display:block;font-size:14px;color:var(--soft)}
